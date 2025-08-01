@@ -1,0 +1,60 @@
+import random
+import time
+
+class Pet:
+    def __init__(self, name, species):
+        self.name = name
+        self.species = species
+
+    def __repr__(self):
+        return f"{self.species} named {self.name}"
+
+class Plant:
+    def __init__(self, name, growth_stage=0):
+        self.name = name
+        self.growth_stage = growth_stage  # 0 = seed, 1 = sprout, 2 = mature
+
+    def grow(self):
+        if self.growth_stage < 2:
+            self.growth_stage += 1
+
+    def __repr__(self):
+        stage = ["Seed", "Sprout", "Mature"][self.growth_stage]
+        return f"{self.name} ({stage})"
+
+class Garden:
+    def __init__(self):
+        self.pets = []
+        self.plants = []
+
+    def spawn_pet(self):
+        species = random.choice(["Cat", "Dog", "Rabbit"])
+        name = random.choice(["Fluffy", "Sparky", "Coco", "Luna"])
+        pet = Pet(name, species)
+        self.pets.append(pet)
+        print(f"Spawned a new pet: {pet}")
+
+    def grow_plant(self):
+        if not self.plants:
+            name = random.choice(["Rose", "Tulip", "Sunflower"])
+            plant = Plant(name)
+            self.plants.append(plant)
+            print(f"Planted a new seed: {plant}")
+        else:
+            for plant in self.plants:
+                plant.grow()
+                print(f"{plant.name} grew to stage: {plant}")
+
+    def show_garden(self):
+        print("\nCurrent Garden Status:")
+        print("Pets:", self.pets if self.pets else "No pets yet")
+        print("Plants:", self.plants if self.plants else "No plants yet")
+        print("-" * 30)
+
+if __name__ == "__main__":
+    garden = Garden()
+    for _ in range(3):
+        garden.spawn_pet()
+        garden.grow_plant()
+        garden.show_garden()
+        time.sleep(1)  # Simulate time passing
